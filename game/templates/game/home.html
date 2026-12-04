@@ -1,0 +1,294 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guess It | Number Guessing Game</title>
+
+    <link rel="stylesheet" href="{% static 'game/style.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            GUESS<span class="logo-highlight">IT</span>
+        </div>
+
+        <div class="nav-right">
+            <span class="online-dot"></span>
+            <span>READY TO PLAY</span>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <main class="main-container">
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section">
+
+            <div class="tagline">
+                <span>✧</span> THE ULTIMATE NUMBER CHALLENGE
+            </div>
+
+            <h1>
+                TEST YOUR<br>
+                <span>LUCK & SKILLS</span>
+            </h1>
+
+            <p class="description">
+                A secret number is waiting for you.
+                Can you guess it? Let's find out!
+            </p>
+
+        </section>
+
+
+        <!-- GAME CARD -->
+
+        <section class="game-card">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="card-top">
+
+                <span class="game-label">
+                    🎮 NUMBER GUESSING GAME
+                </span>
+
+                <span class="level-label">
+                    {{ difficulty|upper }}
+                </span>
+
+            </div>
+
+
+            <!-- SECRET NUMBER -->
+
+            <div class="secret-number">
+                <span>
+                    {% if game_over %}
+                        {{ secret_number }}
+                    {% else %}
+                        ?
+                    {% endif %}
+                </span>
+            </div>
+
+
+            <h2>Find the Secret Number</h2>
+
+            <p class="game-instruction">
+                I'm thinking of a number between
+                <strong>1 and {{ max_number }}</strong>.
+            </p>
+
+
+            <!-- DIFFICULTY SELECTION -->
+
+            <div class="difficulty-section">
+
+                <label>CHOOSE DIFFICULTY</label>
+
+                <form method="POST" class="difficulty-buttons">
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        name="difficulty"
+                        value="easy"
+                        class="difficulty-btn easy-btn {% if difficulty == 'easy' %}active{% endif %}">
+                        🟢 EASY
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="difficulty"
+                        value="medium"
+                        class="difficulty-btn medium-btn {% if difficulty == 'medium' %}active{% endif %}">
+                        🟡 MEDIUM
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="difficulty"
+                        value="hard"
+                        class="difficulty-btn hard-btn {% if difficulty == 'hard' %}active{% endif %}">
+                        🔴 HARD
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- NUMBER GUESSING FORM -->
+
+            <form method="POST" class="guess-form">
+
+                {% csrf_token %}
+
+                <label for="guess">
+                    ENTER YOUR GUESS
+                </label>
+
+                <input
+                    type="number"
+                    id="guess"
+                    name="guess"
+                    placeholder="Enter a number..."
+                    min="1"
+                    max="{{ max_number }}"
+                    required
+                    {% if game_over %}disabled{% endif %}
+                >
+
+                <button
+                    type="submit"
+                    class="guess-button"
+                    {% if game_over %}disabled{% endif %}>
+
+                    <span>SUBMIT GUESS</span>
+
+                    <span class="arrow">→</span>
+
+                </button>
+
+            </form>
+
+
+            <!-- HINT MESSAGE -->
+
+            <div class="hint-message {{ message_type }}">
+
+                <span class="hint-icon">✦</span>
+
+                {{ message }}
+
+            </div>
+
+
+           
+<!-- GAME STATISTICS -->
+
+<div class="stats-container">
+
+    <!-- ATTEMPTS -->
+
+    <div class="stat-box">
+        <div class="stat-icon">🎯</div>
+
+        <div>
+            <span class="stat-number">{{ attempts }}</span>
+            <span class="stat-title">ATTEMPTS</span>
+        </div>
+    </div>
+
+    <!-- MAX NUMBER -->
+
+    <div class="stat-box">
+        <div class="stat-icon">🏆</div>
+
+        <div>
+            <span class="stat-number">{{ max_number }}</span>
+            <span class="stat-title">MAX NUMBER</span>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- SCORE DISPLAY -->
+
+<div class="score-card">
+
+    <div class="score-icon">⭐</div>
+
+    <div class="score-details">
+
+        <span class="score-title">YOUR SCORE</span>
+
+        {% if game_over %}
+            <span class="score-number">{{ score }}</span>
+            <span class="bonus-text">
+                Base points + {{ bonus_points }} bonus points
+            </span>
+        {% else %}
+            <span class="score-number">{{ score }}</span>
+            <span class="bonus-text">
+                Guess correctly to earn points!
+            </span>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+            <!-- RESTART GAME -->
+
+            <form method="POST" class="restart-form">
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    name="restart"
+                    value="1"
+                    class="restart-button">
+
+                    ↻ &nbsp; RESTART GAME
+
+                </button>
+
+            </form>
+
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                MADE WITH <span>♥</span> FOR GAME LOVERS
+            </p>
+
+            <p class="footer-small">
+                THINK SMART. GUESS RIGHT. WIN BIG.
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</body>
+
+</html>
