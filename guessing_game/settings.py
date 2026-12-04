@@ -24,10 +24,16 @@ SECRET_KEY = 'django-insecure-n=hn=st45!qrbrsy#&^!-agvmok_80fm0%m!1+s-t1i&nmsb52
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+ALLOWED_HOSTS = [
+    'guessinggame-1.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 
-ALLOWED_HOSTS = []
 
-
+CSRF_TRUSTED_ORIGINS = [
+    'https://guessinggame-1.onrender.com',
+]
 # Application definition
 
 INSTALLED_APPS = [
